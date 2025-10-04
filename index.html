@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Happy Birthday Sam!</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        height: 100vh;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(to right, #5d26c1, #a17fe0, #59c173);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        color: #fff;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      #form-section,
+      #celebration-section {
+        max-width: 500px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+        z-index: 10;
+      }
+
+      input {
+        padding: 10px;
+        margin: 10px;
+        border-radius: 5px;
+        border: none;
+        font-size: 1rem;
+        width: 80%;
+      }
+
+      #cake {
+        font-size: 5rem;
+        animation: bounce 1.2s infinite;
+        margin-top: 20px;
+      }
+
+      #message {
+        font-size: 1.5rem;
+        margin-top: 10px;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      canvas#confetti {
+        position: fixed;
+        width: 100vw;
+        height: 100vh;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        pointer-events: none;
+      }
+
+      .button-53 {
+        background-color: #3dd1e7;
+        color: #000;
+        font-weight: bold;
+        font-size: 1rem;
+        padding: 0.75rem 1.65rem;
+        border: none;
+        cursor: pointer;
+        transform: rotate(-2deg);
+        margin: 20px auto 0;
+        position: relative;
+        width: 100%;
+        max-width: 300px;
+      }
+
+      .button-53:after {
+        content: "";
+        position: absolute;
+        border: 1px solid #000;
+        bottom: 4px;
+        left: 4px;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+
+      /* Overlay styles */
+      #heart-overlay,
+      #big-surprise-image,
+      #laugh-emoji,
+      #final-message {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 100000;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      #heart-overlay {
+        font-size: 5rem;
+        color: red;
+      }
+
+      #countdown {
+        font-size: 4rem;
+        color: white;
+        margin-top: 20px;
+      }
+
+      #big-surprise-image img {
+        max-width: 80%;
+        max-height: 80%;
+        border-radius: 12px;
+      }
+
+      #laugh-emoji {
+        font-size: 6rem;
+      }
+
+      #final-message {
+        font-size: 4rem;
+        color: white;
+      }
+
+      #gift-button {
+        display: none;
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <audio id="bark-sound" src="dog-bark.mp3"></audio>
+    <audio id="laugh-sound" src="laugh.mp3"></audio>
+
+    <div id="form-section">
+      <h1>🎈 Welcome Dear Zunash! 🎈</h1>
+      <p>What's your favorite color?</p>
+      <input type="text" id="colorInput" placeholder="Color" />
+      <p>What's your favorite thing?</p>
+      <input type="text" id="thingInput" placeholder="Thing" />
+      <br />
+      <button class="button-53" onclick="startCelebration()">Submit</button>
+    </div>
+
+    <div id="celebration-section" style="display: none">
+      <div id="cake">🎂</div>
+      <h2 id="message">Happy Happy Birthday Zuniiii!</h2>
+      <p id="fav-thing"></p>
+      <button id="button" class="button-53">Celebrate!!!</button>
+    </div>
+
+    <!-- Confetti canvas -->
+    <canvas id="confetti"></canvas>
+
+    <!-- Overlay: Heart & Gift -->
+    <div id="heart-overlay">
+      ❤️
+      <button id="gift-button" class="button-53">Another Gift 😈</button>
+      <div id="countdown"></div>
+    </div>
+
+    <!-- Dog Image -->
+    <div id="big-surprise-image">
+      <h1>💩</h1>
+    </div>
+
+    <!-- Laugh Emoji -->
+    <div id="laugh-emoji">hehe😂</div>
+
+    <!-- Final Sorry Message -->
+    <div id="final-message">SORRY 😅</div>
+
+    <!-- Sounds -->
+    <audio
+      id="bark-sound"
+      src="https://www.fesliyanstudios.com/play-mp3/694"
+    ></audio>
+    <audio
+      id="laugh-sound"
+      src="https://www.fesliyanstudios.com/play-mp3/6677"
+    ></audio>
+
+    <!-- JS Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/js-confetti@latest/dist/js-confetti.browser.js"></script>
+    <script>
+      const canvas = document.getElementById("confetti");
+      const jsConfetti = new JSConfetti({ canvas });
+
+      function startCelebration() {
+        const color = document.getElementById("colorInput").value || "#59c173";
+        const thing = document.getElementById("thingInput").value.trim();
+
+        if (!thing) {
+          alert("Please enter your favorite thing!");
+          return;
+        }
+
+        document.body.style.background = color;
+        document.getElementById("form-section").style.display = "none";
+        document.getElementById("celebration-section").style.display = "block";
+        document.getElementById("fav-thing").textContent =
+          "Sorry! for late wishing 🥺";
+
+        jsConfetti.addConfetti({
+          emojis: ["🎉", "🌸", "✨", "💖", "🌈"],
+          confettiRadius: 6,
+          confettiNumber: 80,
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const celebrateBtn = document.getElementById("button");
+        const heartOverlay = document.getElementById("heart-overlay");
+        const giftButton = document.getElementById("gift-button");
+        const countdown = document.getElementById("countdown");
+        const bigImage = document.getElementById("big-surprise-image");
+        const barkSound = document.getElementById("bark-sound");
+        const laughEmoji = document.getElementById("laugh-emoji");
+        const laughSound = document.getElementById("laugh-sound");
+        const finalMessage = document.getElementById("final-message");
+
+        celebrateBtn.addEventListener("click", () => {
+          jsConfetti.addConfetti({
+            emojis: ["🌈", "⚡️", "💥", "✨", "💫", "🌸"],
+            confettiRadius: 6,
+            confettiNumber: 100,
+          });
+
+          setTimeout(() => {
+            heartOverlay.style.display = "flex";
+
+            setTimeout(() => {
+              giftButton.style.display = "block";
+            }, 2000);
+          }, 2000);
+        });
+
+        giftButton.addEventListener("click", async () => {
+          giftButton.style.display = "none";
+
+          for (let i = 1; i <= 3; i++) {
+            countdown.textContent = i;
+            await new Promise((res) => setTimeout(res, 700));
+          }
+
+          countdown.style.display = "none";
+          heartOverlay.style.display = "none";
+          bigImage.style.display = "flex";
+
+          barkSound.play();
+
+          setTimeout(() => {
+            bigImage.style.display = "none";
+
+            laughEmoji.style.display = "flex";
+            laughSound.play();
+
+            setTimeout(() => {
+              laughEmoji.style.display = "none";
+              finalMessage.style.display = "flex";
+            }, 1000);
+          }, 2000);
+        });
+      });
+    </script>
+  </body>
+</html>
